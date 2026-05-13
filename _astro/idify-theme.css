@@ -1,0 +1,791 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+    --color-midnight: #252C37;
+    --color-sunburst: #F8C61E;
+    --color-white: #FFFFFF;
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F9FAFB;
+    --bg-dark: #252C37;
+    --bg-dark-alt: #1A1F27;
+    --bg-highlight: #FEF9E7;
+    --text-primary: #111827;
+    --text-secondary: #374151;
+    --text-muted: #6B7280;
+    --text-on-dark: #FFFFFF;
+    --text-on-dark-muted: #D1D5DB;
+    --accent-primary: #F8C61E;
+    --accent-hover: #E0B000;
+    --accent-sapphire: #1E3A8A;
+    --accent-orange: #FF6B00;
+    --color-success: #16A34A;
+    --color-error: #DC2626;
+    --border-light: #E5E7EB;
+    --border-dark: #374151;
+    --shadow-sm: 0 1px 2px rgba(37, 44, 55, .05);
+    --shadow-md: 0 4px 12px rgba(37, 44, 55, .1);
+    --shadow-lg: 0 12px 32px rgba(37, 44, 55, .15);
+    --shadow-gold: 0 4px 16px rgba(248, 198, 30, .3);
+    --gradient-dark: linear-gradient(135deg, #252C37, #1E3A8A);
+    --gradient-accent: linear-gradient(135deg, #F8C61E, #FF6B00);
+    --gradient-hero: linear-gradient(135deg, #1E3A8A 0%, #F8C61E 55%, #FF6B00 100%);
+    --font-heading: "Outfit", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-title: var(--font-heading);
+    --font-mono: var(--font-body);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --transition-fast: .2s ease;
+    --transition-base: .3s ease;
+    --transition-slow: .5s ease;
+
+    --color-black: var(--color-midnight);
+    --color-grey: var(--bg-secondary);
+    --color-dark-grey: var(--border-light);
+    --color-main: var(--accent-primary);
+    --color-dark-main: var(--accent-hover);
+    --color-white-50: rgba(255, 255, 255, .72);
+    --nav-blur-bg: rgba(255, 255, 255, .9);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    line-height: 1.15;
+}
+
+.h1,
+.h2,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: currentColor;
+    font-weight: 900;
+    letter-spacing: 0;
+}
+
+p,
+.nav_link,
+.nav_mail-parent,
+.service-mail,
+.footer-mail {
+    font-family: var(--font-body);
+}
+
+a {
+    color: inherit;
+    transition: color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-base);
+}
+
+::selection,
+::-webkit-selection {
+    background: var(--accent-primary);
+    color: var(--color-midnight);
+}
+
+.bg-grey,
+body.bg-grey {
+    background-color: var(--bg-primary);
+}
+
+.bg-black,
+body.bg-black,
+header.bg-black,
+section.bg-black {
+    background-color: var(--bg-dark);
+}
+
+.bg-main {
+    background-color: var(--accent-primary);
+}
+
+.bg-white {
+    background-color: var(--color-white);
+}
+
+.text-black {
+    color: var(--color-midnight);
+}
+
+.text-white {
+    color: var(--color-white);
+}
+
+.white-gradient {
+    background: linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(254, 249, 231, .88));
+}
+
+.white-gradient-light {
+    background: linear-gradient(135deg, var(--color-white), rgba(254, 249, 231, .86));
+}
+
+.loader_line:before,
+.real_progress {
+    background: var(--accent-primary);
+}
+
+.btn {
+    background: var(--accent-primary) !important;
+    color: var(--color-midnight) !important;
+    border: 0;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-gold);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
+}
+
+.btn:hover {
+    background: var(--accent-hover) !important;
+    box-shadow: 0 6px 20px rgba(248, 198, 30, .4);
+    transform: translateY(-2px);
+}
+
+.nav_body:before {
+    border-bottom: 1px solid var(--border-light);
+}
+
+.nav_links {
+    gap: calc(22 * var(--spacing));
+}
+
+.nav_link {
+    color: var(--color-midnight);
+    font-weight: 600;
+    opacity: .64;
+}
+
+.nav_link:hover {
+    opacity: 1;
+}
+
+body.white-nav .nav_link,
+body.white-nav .nav_mail-parent,
+body.white-nav .nav_weather,
+body.white-nav .nav-side {
+    color: var(--text-on-dark);
+}
+
+.nav_cta,
+.service_cta {
+    color: var(--color-midnight) !important;
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+.nav_cta:before,
+.service_cta:before {
+    background: var(--accent-primary) !important;
+    background-image: none !important;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-gold);
+    transform: none;
+}
+
+.mob-close {
+    background: var(--accent-primary) !important;
+    color: var(--color-midnight);
+}
+
+.side-logo svg,
+.footer_logo svg {
+    display: none;
+}
+
+.side-logo {
+    width: auto !important;
+    min-width: calc(96 * var(--spacing));
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0;
+    color: var(--color-midnight);
+}
+
+.side-logo:before {
+    content: "IDIFY";
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: .85;
+}
+
+.side-logo:after {
+    content: ".";
+    color: var(--accent-primary);
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: .85;
+}
+
+body.white-nav .side-logo,
+body.white-nav .sidebar {
+    color: var(--color-white);
+}
+
+body.white-nav .side-logo:after {
+    color: var(--accent-primary);
+}
+
+.side_logo-bg {
+    background: rgba(255, 255, 255, .92) !important;
+    background-image: none !important;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+.sign-main {
+    fill: var(--accent-primary) !important;
+}
+
+.sign-secondary {
+    fill: var(--accent-hover) !important;
+}
+
+.hero_row .h1 {
+    color: var(--color-midnight);
+}
+
+.hero_row:after {
+    content: "";
+    display: block;
+    width: 8rem;
+    height: .5rem;
+    margin-top: 1.25rem;
+    background: var(--gradient-accent);
+    border-radius: 999px;
+}
+
+.section-title {
+    color: var(--color-midnight);
+}
+
+.section-title div:last-child {
+    color: var(--color-midnight);
+}
+
+.nerves_item,
+.services_item {
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.nerves_item:hover,
+.services_item:hover {
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-md);
+}
+
+.nerves_item {
+    background: var(--color-white);
+}
+
+.memory .white-gradient,
+.services_list .white-gradient-light {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.services_item h4,
+.accordion_top > div:last-child {
+    color: var(--color-midnight);
+    font-family: var(--font-heading);
+    font-weight: 800;
+}
+
+.accordion_content p,
+.nerves_item p {
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+.accordion_icon {
+    background: var(--bg-highlight);
+    border-radius: var(--radius-sm);
+    color: var(--color-midnight);
+}
+
+.about_bg-overlay {
+    --color: var(--bg-dark) !important;
+}
+
+.about_bg-blur {
+    background: rgba(37, 44, 55, .12);
+}
+
+.about_title,
+.about_content,
+header.about h1 {
+    color: var(--text-on-dark);
+}
+
+.about_col p {
+    color: var(--text-on-dark-muted);
+    line-height: 1.45;
+}
+
+.about_col .font-medium {
+    color: var(--color-white);
+}
+
+.about_text {
+    color: var(--text-on-dark-muted);
+}
+
+.footer {
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+    position: relative;
+}
+
+.footer:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-accent);
+    z-index: 3;
+}
+
+.footer_title-parent,
+.footer_title {
+    color: var(--color-white);
+}
+
+.footer_change {
+    color: var(--accent-primary);
+}
+
+.footer_col .font-bold {
+    color: var(--color-white);
+    font-family: var(--font-heading);
+}
+
+.footer .dashed,
+.footer .dashed.white {
+    background-image: linear-gradient(90deg, var(--border-dark), var(--border-dark) 75%, transparent 75%, transparent 100%);
+}
+
+.footer .link,
+.footer_mail-parent {
+    color: var(--text-on-dark-muted);
+}
+
+.footer .link:hover,
+.footer_mail-parent:hover {
+    color: var(--color-white);
+}
+
+.footer_mail-parent .mail-copied,
+.service_mail-parent .mail-copied,
+.nav_mail-parent .mail-copied {
+    background: var(--color-white);
+    color: var(--color-midnight);
+    box-shadow: var(--shadow-md);
+}
+
+.footer_logo {
+    color: var(--color-white);
+}
+
+.footer_logo .relative {
+    aspect-ratio: auto !important;
+    min-height: 15rem;
+    display: flex;
+    align-items: flex-end;
+}
+
+.footer_logo .relative:before,
+.footer_logo .relative:after {
+    font-family: var(--font-heading);
+    font-size: 12rem;
+    font-weight: 900;
+    line-height: .78;
+    letter-spacing: 0;
+}
+
+.footer_logo .relative:before {
+    content: "IDIFY";
+}
+
+.footer_logo .relative:after {
+    content: ".";
+    color: var(--accent-primary);
+}
+
+.real {
+    background: var(--bg-dark);
+}
+
+.real_controls,
+.real_bottom {
+    color: var(--text-on-dark);
+}
+
+.approach-horizontal {
+    --approach-gap: calc(100 * var(--spacing));
+    --approach-card-width: min(74vw, calc(1180 * var(--spacing)));
+    min-height: var(--approach-scroll-height, 220vh);
+    margin-bottom: calc(120 * var(--spacing));
+}
+
+.approach-horizontal__sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: visible;
+}
+
+.approach-horizontal__track {
+    display: flex;
+    flex-direction: row;
+    gap: var(--approach-gap);
+    width: max-content;
+    will-change: transform;
+    transform: translate3d(var(--approach-x, 0px), 0, 0);
+}
+
+.approach-horizontal .nerves_item {
+    flex: 0 0 var(--approach-card-width);
+    width: var(--approach-card-width);
+}
+
+body.idify-home {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--color-midnight);
+    color: var(--color-white);
+}
+
+body.idify-home:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 72% 14%, color-mix(in srgb, var(--color-main), transparent 84%) 0%, transparent 18%),
+        radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--accent-sapphire), transparent 70%) 0%, transparent 28%),
+        linear-gradient(180deg, #17253b 0%, #142238 54%, #0f1b2f 100%);
+}
+
+body.idify-home main[data-transition-page="home"] {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+}
+
+body.idify-home .canvas-container {
+    z-index: 0 !important;
+}
+
+body.idify-home .noise {
+    opacity: .08;
+    mix-blend-mode: soft-light;
+}
+
+body.idify-home .loader {
+    background:
+        radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--color-white), transparent 72%) 0%, transparent 18%),
+        linear-gradient(135deg, #F8C61E 0%, #F1BC12 38%, #DCA80B 60%, #17253B 100%);
+    color: var(--color-midnight);
+}
+
+body.idify-home .loader_line {
+    background-color: color-mix(in srgb, var(--color-midnight), transparent 68%);
+}
+
+body.idify-home .loader_line:before {
+    background: var(--color-midnight);
+}
+
+body.idify-home .loader_percentage:before {
+    background: linear-gradient(to right, transparent 0%, color-mix(in srgb, var(--color-white), transparent 10%) 28%, color-mix(in srgb, var(--color-midnight), transparent 0%) 72%, transparent 100%);
+}
+
+body.idify-home .loader-span-parent {
+    text-shadow: 0 10px 22px color-mix(in srgb, var(--color-white), transparent 68%);
+}
+
+.loader-greeting {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.loader-greeting__stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 12vw;
+    min-height: 80px;
+}
+
+.loader-greeting__word {
+    position: absolute;
+    font-size: clamp(2.8rem, 7vw, 7rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--color-midnight);
+    white-space: nowrap;
+    opacity: 0;
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    animation: greeting-word-cycle 3.04s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    animation-delay: calc(var(--i) * 0.38s);
+}
+
+@keyframes greeting-word-cycle {
+    0% { opacity: 0; transform: translateY(10px) scale(0.92) translateZ(0); }
+    2% { opacity: 1; transform: translateY(0) scale(1) translateZ(0); }
+    9% { opacity: 1; transform: translateY(0) scale(1) translateZ(0); }
+    11% { opacity: 0; transform: translateY(-7px) scale(1.04) translateZ(0); }
+    100% { opacity: 0; transform: translateY(-7px) scale(1.04) translateZ(0); }
+}
+
+.loader-greeting__footer {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.loader-greeting__pct {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--color-midnight), transparent 30%);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono, monospace);
+}
+
+body.idify-home .hero_row .h1,
+body.idify-home .hero_title,
+body.idify-home .section-title,
+body.idify-home .nerves,
+body.idify-home .memory,
+body.idify-home .services,
+body.idify-home .footer {
+    color: var(--color-white);
+}
+
+body.idify-home .hero_title .section-title,
+body.idify-home .nerves .section-title,
+body.idify-home .memory .section-title,
+body.idify-home .services .section-title {
+    color: var(--color-white) !important;
+}
+
+body.idify-home .hero_title .section-title div,
+body.idify-home .nerves .section-title div,
+body.idify-home .memory .section-title div,
+body.idify-home .services .section-title div {
+    color: var(--color-white) !important;
+}
+
+body.idify-home .hero_btn .btn {
+    background-color: var(--color-main) !important;
+    color: var(--color-midnight) !important;
+    box-shadow: 0 18px 40px color-mix(in srgb, var(--color-main), transparent 74%);
+}
+
+body.idify-home .nerves_item {
+    background-color: color-mix(in srgb, var(--color-white), transparent 92%);
+    border: 1px solid color-mix(in srgb, var(--color-white), transparent 84%);
+    box-shadow: 0 28px 80px color-mix(in srgb, var(--color-black), transparent 72%);
+}
+
+body.idify-home .nerves_item:before {
+    background-image: linear-gradient(135deg, color-mix(in srgb, var(--color-white), transparent 14%), color-mix(in srgb, var(--color-white), transparent 62%));
+}
+
+body.idify-home .memory [data-section="Clients"] {
+    background:
+        radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--color-white), transparent 68%) 0%, transparent 18%),
+        linear-gradient(180deg, #f8c61e 0%, #f1bc12 56%, #e1aa07 100%);
+    border: 1px solid color-mix(in srgb, var(--color-midnight), transparent 84%);
+    box-shadow: 0 24px 70px color-mix(in srgb, var(--color-black), transparent 74%);
+    color: var(--color-midnight);
+}
+
+body.idify-home .memory > [data-module="SectionHeading"] {
+    margin-bottom: 20vh !important;
+}
+
+body.idify-home .memory [data-section="Awards"],
+body.idify-home .memory .section-title,
+body.idify-home .memory [data-section="Awards"] h4 {
+    color: var(--color-white);
+}
+
+body.idify-home .memory [data-section="Clients"] h4 {
+    color: var(--color-midnight);
+}
+
+body.idify-home .services_item {
+    color: var(--color-midnight);
+    border: 1px solid color-mix(in srgb, var(--color-black), transparent 92%);
+    box-shadow: 0 20px 50px color-mix(in srgb, var(--color-black), transparent 88%);
+}
+
+body.idify-home .white-gradient,
+body.idify-home .white-gradient-light {
+    background: linear-gradient(135deg, rgba(255, 255, 255, .98), rgba(249, 250, 251, .88));
+}
+
+body.idify-home .service_cta {
+    color: var(--color-midnight);
+}
+
+body.idify-home .footer {
+    position: relative;
+    margin-top: calc(var(--spacing) * 120);
+    color: var(--color-white);
+    background: transparent;
+}
+
+body.idify-home .footer:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    height: auto;
+    background:
+        radial-gradient(circle at 78% 12%, color-mix(in srgb, var(--color-main), transparent 84%) 0%, transparent 18%),
+        radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--accent-sapphire), transparent 52%) 0%, transparent 32%),
+        linear-gradient(180deg, color-mix(in srgb, var(--accent-sapphire), transparent 76%) 0%, #132037 28%, #101b2e 100%);
+    border-top: 1px solid color-mix(in srgb, var(--color-main), transparent 52%);
+}
+
+body.idify-home .footer:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-white), transparent 94%) 0%, transparent 18%, transparent 82%, color-mix(in srgb, var(--color-black), transparent 75%) 100%);
+}
+
+body.idify-home .footer .container,
+body.idify-home .footer_body {
+    position: relative;
+    z-index: 2;
+}
+
+body.idify-home .footer_change {
+    color: var(--color-main);
+}
+
+body.idify-home .footer_col > ._12.f-mono.font-bold,
+body.idify-home .footer .block > ._12.f-mono.font-bold {
+    color: color-mix(in srgb, var(--color-main), var(--color-white) 36%);
+    letter-spacing: .08em;
+}
+
+body.idify-home .footer .dashed {
+    background-image: linear-gradient(90deg, color-mix(in srgb, var(--color-main), transparent 18%), color-mix(in srgb, var(--color-main), transparent 18%) 75%, transparent 75%, transparent 100%);
+    opacity: .85;
+}
+
+body.idify-home .footer a,
+body.idify-home .footer .footer_anchor,
+body.idify-home .footer .footer_mail-parent {
+    color: var(--color-white);
+}
+
+body.idify-home .footer .footer_mail-parent .mail-copied {
+    background: var(--color-main);
+    color: var(--color-midnight);
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--color-main), transparent 72%);
+}
+
+body.idify-home .footer_logo {
+    color: color-mix(in srgb, var(--color-main), var(--color-white) 14%);
+    filter: drop-shadow(0 24px 50px color-mix(in srgb, var(--color-black), transparent 70%));
+}
+
+body.idify-home .footer_logo:hover {
+    color: var(--color-main);
+}
+
+body.idify-home .footer_slash {
+    color: color-mix(in srgb, var(--color-main), var(--color-white) 46%);
+}
+
+@media screen and (max-width: 1023px) {
+    .side-logo:before,
+    .side-logo:after {
+        font-size: 1.75rem;
+    }
+
+    .footer_logo .relative {
+        min-height: 10rem;
+    }
+
+    .footer_logo .relative:before,
+    .footer_logo .relative:after {
+        font-size: 8rem;
+    }
+}
+
+@media screen and (max-width: 479px) {
+    .hero_row:after {
+        width: 5rem;
+        height: .35rem;
+    }
+
+    .side-logo:before,
+    .side-logo:after {
+        font-size: 1.45rem;
+    }
+
+    .nerves_item,
+    .services_item,
+    .memory .white-gradient,
+    .services_list .white-gradient-light {
+        border-radius: var(--radius-md);
+    }
+
+    .footer_logo .relative {
+        min-height: 5.5rem;
+    }
+
+    .footer_logo .relative:before,
+    .footer_logo .relative:after {
+        font-size: 4.4rem;
+    }
+
+    .approach-horizontal {
+        --approach-gap: calc(20 * var(--spacing));
+        --approach-card-width: 88vw;
+        margin-bottom: calc(70 * var(--spacing));
+    }
+}

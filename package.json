@@ -1,0 +1,17 @@
+{
+  "name": "mantis-static-clone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static clone of the Mantis Works site using the mirrored Astro build.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "node scripts/build-static.mjs",
+    "start": "vite preview --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "vite": "^7.2.6"
+  }
+}
