@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap");
 
 :root {
     --color-midnight: #252C37;
@@ -29,10 +29,10 @@
     --gradient-dark: linear-gradient(135deg, #252C37, #1E3A8A);
     --gradient-accent: linear-gradient(135deg, #F8C61E, #FF6B00);
     --gradient-hero: linear-gradient(135deg, #1E3A8A 0%, #F8C61E 55%, #FF6B00 100%);
-    --font-heading: "Outfit", sans-serif;
-    --font-body: "Inter", sans-serif;
-    --font-title: var(--font-heading);
-    --font-mono: var(--font-body);
+    --font-heading: Denim-bf84c35855646dde, "Outfit", "Denim-bf84c35855646dde fallback: Arial", sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-title: Denim-bf84c35855646dde, "Outfit", "Denim-bf84c35855646dde fallback: Arial", sans-serif;
+    --font-mono: "JetBrains Mono", "Graebenbach Mono-8d8efe1746e6399c", "Graebenbach Mono-8d8efe1746e6399c fallback: Arial", monospace;
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
@@ -71,7 +71,7 @@ h5,
 h6 {
     font-family: var(--font-heading);
     color: currentColor;
-    font-weight: 900;
+    font-weight: inherit;
     letter-spacing: 0;
 }
 
@@ -142,7 +142,7 @@ section.bg-black {
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-gold);
     font-family: var(--font-heading);
-    font-weight: 700;
+    font-weight: inherit;
     transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 
@@ -181,7 +181,7 @@ body.white-nav .nav-side {
 .service_cta {
     color: var(--color-midnight) !important;
     font-family: var(--font-heading);
-    font-weight: 700;
+    font-weight: inherit;
 }
 
 .nav_cta:before,
@@ -198,8 +198,7 @@ body.white-nav .nav-side {
     color: var(--color-midnight);
 }
 
-.side-logo svg,
-.footer_logo svg {
+.side-logo svg {
     display: none;
 }
 
@@ -215,8 +214,8 @@ body.white-nav .nav-side {
 .side-logo:before {
     content: "IDIFY";
     font-family: var(--font-heading);
-    font-size: 2rem;
-    font-weight: 900;
+    font-size: 32px;
+    font-weight: 500;
     line-height: .85;
 }
 
@@ -224,8 +223,8 @@ body.white-nav .nav-side {
     content: ".";
     color: var(--accent-primary);
     font-family: var(--font-heading);
-    font-size: 2rem;
-    font-weight: 900;
+    font-size: 32px;
+    font-weight: 500;
     line-height: .85;
 }
 
@@ -306,7 +305,7 @@ body.white-nav .side-logo:after {
 .accordion_top > div:last-child {
     color: var(--color-midnight);
     font-family: var(--font-heading);
-    font-weight: 800;
+    font-weight: inherit;
 }
 
 .accordion_content p,
@@ -407,28 +406,12 @@ header.about h1 {
 }
 
 .footer_logo .relative {
-    aspect-ratio: auto !important;
-    min-height: 15rem;
-    display: flex;
-    align-items: flex-end;
+    aspect-ratio: 792 / 187 !important;
 }
 
 .footer_logo .relative:before,
 .footer_logo .relative:after {
-    font-family: var(--font-heading);
-    font-size: 12rem;
-    font-weight: 900;
-    line-height: .78;
-    letter-spacing: 0;
-}
-
-.footer_logo .relative:before {
-    content: "IDIFY";
-}
-
-.footer_logo .relative:after {
-    content: ".";
-    color: var(--accent-primary);
+    content: none;
 }
 
 .real {
@@ -468,6 +451,15 @@ header.about h1 {
 .approach-horizontal .nerves_item {
     flex: 0 0 var(--approach-card-width);
     width: var(--approach-card-width);
+    height: calc(100vh - calc(2 * var(--spacing)));
+}
+
+.approach-horizontal .nerves_item-img {
+    min-height: 0;
+}
+
+.approach-horizontal .nerves_item > div:last-child {
+    flex: 0 0 auto;
 }
 
 body.idify-home {
@@ -743,16 +735,16 @@ body.idify-home .footer_slash {
 @media screen and (max-width: 1023px) {
     .side-logo:before,
     .side-logo:after {
-        font-size: 1.75rem;
+        font-size: 32px;
     }
 
     .footer_logo .relative {
-        min-height: 10rem;
+        aspect-ratio: 792 / 187 !important;
     }
 
     .footer_logo .relative:before,
     .footer_logo .relative:after {
-        font-size: 8rem;
+        content: none;
     }
 }
 
@@ -764,7 +756,7 @@ body.idify-home .footer_slash {
 
     .side-logo:before,
     .side-logo:after {
-        font-size: 1.45rem;
+        font-size: 24px;
     }
 
     .nerves_item,
@@ -775,12 +767,12 @@ body.idify-home .footer_slash {
     }
 
     .footer_logo .relative {
-        min-height: 5.5rem;
+        aspect-ratio: 792 / 187 !important;
     }
 
     .footer_logo .relative:before,
     .footer_logo .relative:after {
-        font-size: 4.4rem;
+        content: none;
     }
 
     .approach-horizontal {

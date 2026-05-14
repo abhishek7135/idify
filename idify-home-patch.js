@@ -335,9 +335,18 @@
     if (blocks[1] && blocks[1].firstElementChild) {
       blocks[1].firstElementChild.textContent = "AHMEDABAD, INDIA";
     }
+    if (blocks[0]) {
+      const copyright = blocks[0].querySelector(".font-bold");
+      if (copyright) copyright.textContent = "© COPYRIGHT 2026 IDIFY CO.";
+    }
     if (blocks[2]) {
       const line = blocks[2].querySelector(".font-bold");
       if (line) line.textContent = "RELAX. WE BUILD IT ALL.";
+    }
+
+    const footerLogo = footer.querySelector(".footer_logo .relative");
+    if (footerLogo) {
+      footerLogo.innerHTML = `<svg class="absolute inset-0" width="100%" height="100%" viewBox="0 0 792 187" fill="none" xmlns="http://www.w3.org/2000/svg"><text x="0" y="158" font-family="Denim-bf84c35855646dde, Arial, sans-serif" font-weight="500" font-size="180" fill="currentColor" textLength="792" lengthAdjust="spacingAndGlyphs">IDIFY CO.</text></svg>`;
     }
   }
 
